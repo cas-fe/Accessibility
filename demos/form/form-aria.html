@@ -137,8 +137,8 @@
       </form>
     </main>
     <hr />
-    <a class="js-toggle" href="#fixes">Show fixes and notes</a>
-    <div class="fixes is-invisible js-details" id="fixes">
+    <details>
+      <summary>Fixes and notes</summary>
       <h2>Fixes</h2>
       <ul>
         <li>
@@ -175,7 +175,7 @@
           </li>
         </ul>
       </div>
-    </div>
+    </details>
     <hr />
     <nav role="navigation">
       <a class="next" href="../../demos/form/form-html5.html">Forward to "HTML5 form validation" »</a>
@@ -274,7 +274,7 @@
           if (field) {
             field.addEventListener("keydown", function (event) {
               if (event.keyCode === 27) {
-                tooltip.classList.add('dismissed');
+                tooltip.classList.add("dismissed");
               }
             });
           }

@@ -34,8 +34,8 @@
       <input type="text" class="autosuggest" id="municipality" />
     </main>
     <hr />
-    <a class="js-toggle" href="#fixes">Show fixes and notes</a>
-    <div class="fixes is-invisible js-details" id="fixes">
+    <details>
+      <summary>Fixes and notes</summary>
       <h2>Fixes</h2>
       <ul>
         <li>Suggestions are keyboard-accessible.</li>
@@ -53,7 +53,7 @@
           <li><code>aria-live</code> seems to be ignored in NVDA with Chrome but works with Firefox.</li>
         </ul>
       </div>
-    </div>
+    </details>
     <hr />
     <nav role="navigation">
       <a class="next" href="../../demos/aria/modal-inaccessible.html">Forward to "Inaccessible modal" »</a>
