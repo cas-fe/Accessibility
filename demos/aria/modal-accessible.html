@@ -6,24 +6,19 @@
     <meta content="width=device-width, initial-scale=1" name="viewport" />
     <title>Accessibility</title>
     <style>
-      .modal {
-        position: fixed;
-        top: 0;
-        left: 0;
+      dialog {
         width: 100%;
         height: 100%;
-        background: #fff;
-        border: 1rem solid rgba(0, 0, 0, 0.5);
-        padding: 1rem;
+        border: 0;
         box-sizing: border-box;
       }
-      .modal[aria-hidden] {
-        display: none;
-      }
-      .modal .close {
+      dialog .close {
         position: absolute;
         top: 1rem;
         right: 1rem;
+      }
+      dialog::backdrop {
+        background: rgba(0, 0, 0, 0.5);
       }
     </style>
   </head>
@@ -35,9 +30,10 @@
       <main role="main">
         <p>
           The Master of Science in Engineering (MSE) enables students to specialise in specific areas of
-          <a href="#modal" class="modal-link">technical sciences</a>, information technology, and construction and
-          planning. OST offers this consecutive master's program, which is unique in Switzerland, in collaboration with
-          all Swiss universities of applied sciences. Choose from 11 profiles.
+          <button type="button" class="link" commandfor="modal" command="show-modal">technical sciences</button>,
+          information technology, and construction and planning. OST offers this consecutive master's program, which is
+          unique in Switzerland, in collaboration with all Swiss universities of applied sciences. Choose from 11
+          profiles.
         </p>
 
         <p>
@@ -55,65 +51,39 @@
         <h2>Fixes</h2>
         <ul>
           <li>
-            Focus is trapped within modal (via some
-            <a href="https://github.com/edenspiekermann/a11y-dialog/blob/master/a11y-dialog.js#L410-L436">JavaScript</a>
-            intercepting tabbing), main page content is hidden. The user can only interact with the modal.
+            Using the native <code>dialog</code> element in combination with <code>Invoker Commands API</code> takes
+            care of everything (assuming a recent browser).
           </li>
-          <li>ARIA role <code>dialog</code> is used to inform the user about the nature of this component.</li>
         </ul>
         <div class="notes">
           <h2>Notes</h2>
           <ul>
-            <li>
-              When building something like this from scratch, a helper library like
-              <a href="https://allyjs.io/api/maintain/tab-focus.html">ally.js</a> can be very helpful.
-            </li>
+            <li>Custom styling can be reduced, too, as the native element comes with useful styles out of the box.</li>
           </ul>
         </div>
       </details>
       <hr />
       <nav role="navigation">
-        <a class="next" href="../aria/modal-accessible-native.html">Forward to "Accessible modal (native dialog)" »</a>
-        <a class="prev" href="../aria/modal-inaccessible.html">« Back to "Inaccessible modal"</a>
+        <a class="next" href="../aria/button-inaccessible.html">Forward to "Inaccessible DIY button" »</a>
+        <a class="prev" href="../aria/modal-accessible.html">« Back to "Accessible modal"</a>
         <a class="index" href="../../index.html">Index</a>
       </nav>
     </div>
 
-    <div id="modal" class="modal" aria-hidden="true">
-      <div role="dialog" aria-labelledby="modal-title">
-        <div role="document">
-          <button type="button" class="close" data-a11y-dialog-hide>Close</button>
+    <dialog id="modal" aria-labelledby="modal-title">
+      <button type="button" class="close" commandfor="modal" command="close">Close</button>
 
-          <h1 id="modal-title">Technical sciences</h1>
+      <h1 id="modal-title">Technical sciences</h1>
 
-          <p>
-            Engineers are in demand. Human labor is being replaced by modern, sophisticated machines and equipment in
-            nearly all areas of life. Thanks to the excellent research at OST and its direct integration into our
-            courses, you will become familiar with the latest technologies and <a href="#">trends</a> and can start
-            applying your knowledge to real world situations immediately after completing your studies.
-          </p>
-        </div>
-      </div>
-    </div>
+      <p>
+        Engineers are in demand. Human labor is being replaced by modern, sophisticated machines and equipment in nearly
+        all areas of life. Thanks to the excellent research at OST and its direct integration into our courses, you will
+        become familiar with the latest technologies and <a href="#">trends</a> and can start applying your knowledge to
+        real world situations immediately after completing your studies.
+      </p>
+    </dialog>
 
     <script src="../../src/index.js" type="module"></script>
     <script src="../../src/dialog.js" type="module"></script>
-    <script type="module">
-      (function () {
-        "use strict";
-
-        [].forEach.call(document.querySelectorAll(".modal-link"), function (link) {
-          var target = link.getAttribute("href"),
-            modal = document.querySelector(target),
-            id = target.replace(/#/, ""),
-            mainContent = document.querySelector("#main"),
-            dialog;
-
-          link.setAttribute("data-a11y-dialog-show", id);
-
-          dialog = new window.A11yDialog(modal, mainContent);
-        });
-      })();
-    </script>
   </body>
 </html>

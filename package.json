@@ -19,7 +19,7 @@
   "license": "ISC",
   "dependencies": {
     "@mdi/font": "^5.9.55",
-    "a11y-dialog": "^5.4.2",
+    "invokers-polyfill": "^1.0.5",
     "vue": "^2.6.12",
     "vuetify": "^2.4.3"
   },
