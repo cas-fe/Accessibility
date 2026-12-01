@@ -8,20 +8,8 @@
   position: absolute;
   width: 1px;
 }
-.clearfix,
 nav {
   display: flow-root;
-}
-.clearfix:before,
-nav:before,
-.clearfix:after,
-nav:after {
-  content: " ";
-  display: table;
-}
-.clearfix:after,
-nav:after {
-  clear: both;
 }
 nav ul,
 nav ol {
