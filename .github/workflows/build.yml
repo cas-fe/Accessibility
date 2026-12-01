@@ -12,7 +12,7 @@ jobs:
         with:
           node-version-file: .nvmrc
       - run: npm install
-      - run: npm run build -- --base /Accessibility-Slides
+      - run: npm run build -- --base /Accessibility
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
