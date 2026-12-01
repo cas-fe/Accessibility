@@ -5,7 +5,7 @@ Demos
 ## Development
 
 - Install dependencies: `npm install`
-- Start server with live-reload behavior: `npm start`
+- Start Vite dev server: `npm run dev`
 
 ## Deployment
 

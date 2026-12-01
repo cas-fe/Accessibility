@@ -5,7 +5,6 @@
     <meta content="IE=edge, chrome=1" http-equiv="X-UA-Compatible" />
     <meta content="width=device-width, initial-scale=1" name="viewport" />
     <title>Accessibility</title>
-    <link href="../../dist/index.css" rel="stylesheet" />
     <style>
       .modal {
         position: fixed;
@@ -74,10 +73,8 @@
       </details>
       <hr />
       <nav role="navigation">
-        <a class="next" href="../../demos/aria/modal-accessible-native.html"
-          >Forward to "Accessible modal (native dialog)" »</a
-        >
-        <a class="prev" href="../../demos/aria/modal-inaccessible.html">« Back to "Inaccessible modal"</a>
+        <a class="next" href="../aria/modal-accessible-native.html">Forward to "Accessible modal (native dialog)" »</a>
+        <a class="prev" href="../aria/modal-inaccessible.html">« Back to "Inaccessible modal"</a>
         <a class="index" href="../../index.html">Index</a>
       </nav>
     </div>
@@ -99,9 +96,9 @@
       </div>
     </div>
 
-    <script src="../../dist/index.js"></script>
-    <script src="../../dist/dialog.js"></script>
-    <script>
+    <script src="../../src/index.js" type="module"></script>
+    <script src="../../src/dialog.js" type="module"></script>
+    <script type="module">
       (function () {
         "use strict";
 
