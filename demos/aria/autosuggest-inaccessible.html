@@ -44,7 +44,7 @@
         "use strict";
 
         function submitRequest(query, field, container) {
-          fetch("/suggestions.json?" + query)
+          fetch("../../suggestions.json?" + query)
             .then(function (response) {
               return response.json();
             })
