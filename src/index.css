@@ -70,7 +70,7 @@ a,
   &:hover,
   &:focus,
   &:active {
-    color: #a4c400;
+    color: #006be6;
     text-decoration: none;
   }
 }
@@ -145,30 +145,6 @@ header {
 }
 section {
   margin-bottom: 3.33333em;
-}
-.is-invisible {
-  clip: rect(1px 1px 1px 1px);
-  clip: rect(1px, 1px, 1px, 1px);
-  height: 1px;
-  overflow: hidden;
-  position: absolute;
-  width: 1px;
-}
-.is-invisible:focus {
-  clip: auto;
-  height: auto;
-  position: static;
-  width: auto;
-}
-.issues {
-  color: red;
-}
-.fixes {
-  color: green;
-}
-.notes {
-  color: #111111;
-  margin-top: 1.5em;
 }
 nav {
   margin-bottom: -1.25em;
